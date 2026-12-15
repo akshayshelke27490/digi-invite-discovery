@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as CategoriesCategorySlugRouteImport } from './routes/categories.$categorySlug'
+import { Route as InvitationsInvitationSlugRouteImport } from './routes/invitations.$invitationSlug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CategoriesRoute = CategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedbackRoute = FeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesCategorySlugRoute = CategoriesCategorySlugRouteImport.update({
+  id: '/$categorySlug',
+  path: '/$categorySlug',
+  getParentRoute: () => CategoriesRoute,
+} as any)
+const InvitationsInvitationSlugRoute =
+  InvitationsInvitationSlugRouteImport.update({
+    id: '/invitations/$invitationSlug',
+    path: '/invitations/$invitationSlug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/categories': typeof CategoriesRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/feedback': typeof FeedbackRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/categories/$categorySlug': typeof CategoriesCategorySlugRoute
+  '/invitations/$invitationSlug': typeof InvitationsInvitationSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/categories': typeof CategoriesRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/feedback': typeof FeedbackRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/categories/$categorySlug': typeof CategoriesCategorySlugRoute
+  '/invitations/$invitationSlug': typeof InvitationsInvitationSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/categories': typeof CategoriesRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/feedback': typeof FeedbackRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/categories/$categorySlug': typeof CategoriesCategorySlugRoute
+  '/invitations/$invitationSlug': typeof InvitationsInvitationSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/categories'
+    | '/contact'
+    | '/feedback'
+    | '/testimonials'
+    | '/categories/$categorySlug'
+    | '/invitations/$invitationSlug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/categories'
+    | '/contact'
+    | '/feedback'
+    | '/testimonials'
+    | '/categories/$categorySlug'
+    | '/invitations/$invitationSlug'
+  id:
+    | '__root__'
+    | '/'
+    | '/categories'
+    | '/contact'
+    | '/feedback'
+    | '/testimonials'
+    | '/categories/$categorySlug'
+    | '/invitations/$invitationSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CategoriesRoute: typeof CategoriesRouteWithChildren
+  ContactRoute: typeof ContactRoute
+  FeedbackRoute: typeof FeedbackRoute
+  TestimonialsRoute: typeof TestimonialsRoute
+  InvitationsInvitationSlugRoute: typeof InvitationsInvitationSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,70 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/categories': {
+      id: '/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof CategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feedback': {
+      id: '/feedback'
+      path: '/feedback'
+      fullPath: '/feedback'
+      preLoaderRoute: typeof FeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories/$categorySlug': {
+      id: '/categories/$categorySlug'
+      path: '/$categorySlug'
+      fullPath: '/categories/$categorySlug'
+      preLoaderRoute: typeof CategoriesCategorySlugRouteImport
+      parentRoute: typeof CategoriesRoute
+    }
+    '/invitations/$invitationSlug': {
+      id: '/invitations/$invitationSlug'
+      path: '/invitations/$invitationSlug'
+      fullPath: '/invitations/$invitationSlug'
+      preLoaderRoute: typeof InvitationsInvitationSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface CategoriesRouteChildren {
+  CategoriesCategorySlugRoute: typeof CategoriesCategorySlugRoute
+}
+
+const CategoriesRouteChildren: CategoriesRouteChildren = {
+  CategoriesCategorySlugRoute: CategoriesCategorySlugRoute,
+}
+
+const CategoriesRouteWithChildren = CategoriesRoute._addFileChildren(
+  CategoriesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CategoriesRoute: CategoriesRouteWithChildren,
+  ContactRoute: ContactRoute,
+  FeedbackRoute: FeedbackRoute,
+  TestimonialsRoute: TestimonialsRoute,
+  InvitationsInvitationSlugRoute: InvitationsInvitationSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

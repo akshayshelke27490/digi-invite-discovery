@@ -1,29 +1,56 @@
-# Welcome to your Lovable project
+# Digi Invites
 
-This project was built with [Lovable](https://lovable.dev).
+A mobile-first digital invitation storefront prototype built inside the existing TanStack Start project. The designs are original CSS invitation illustrations; all listings, contact details, reviews and form submissions are demo-only.
 
-## Build with Lovable
+## Sitemap
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- `/` — Home and featured invitations
+- `/categories` — Seven occasion collections
+- `/categories/:categorySlug` — Four sample designs for an occasion
+- `/invitations/:invitationSlug` — Invitation preview, browse controls and WhatsApp enquiry
+- `/testimonials` — Six sample reviews
+- `/feedback` — Validated demo feedback form
+- `/contact` — Demo contact form, contact details and Kolhapur map
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Main project files
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```text
+src/
+  components/digi-invites.tsx       Shared navigation, cards and invitation artwork
+  lib/digi-invites-data.ts           All sample categories, cards, reviews and business details
+  lib/digi-invites-forms.ts          Client-side Zod validation rules
+  routes/                            One route file per page and dynamic collection/preview
+  styles.css                         Design tokens, layouts and mobile styles
+  test/digi-invites-forms.test.ts    Form validation checks
 ```
 
-## Built with
+## Run locally
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Use Bun, which this project uses for package management:
+
+```sh
+bun install
+bun run dev
+```
+
+The preview is available at the local address printed by the development command. Check a production build with:
+
+```sh
+bun run build
+bun run test
+```
+
+## Deployment
+
+This project uses TanStack Start and its current server build is configured for Cloudflare Workers through the Lovable project setup. Publish from Lovable to use that configured deployment path. Vercel and Netlify are not configured in this repository; deploying there would require a separately verified adapter and deployment setup rather than treating this as a static Vite site.
+
+## Before launch
+
+- Replace the wordmark with the approved logo and set the matching browser-tab icon.
+- Replace the 28 illustrative invitation designs, titles, descriptions, prices and category copy with the real catalogue.
+- Replace the demo WhatsApp number in `src/lib/digi-invites-data.ts` with the business number, then test the pre-filled invitation message and page link.
+- Replace the Kolhapur sample address, phone, email, working hours, directions and map location with verified business details.
+- Replace generic social links with the business's real profiles.
+- Replace all six sample testimonials with permissioned, verified customer reviews.
+- Connect the feedback and contact forms to an approved destination such as Google Sheets or Formspree; until then they show a local thank-you state only.
+- Confirm final prices, terms, privacy wording and invitation personalisation options before publishing.
