@@ -71,18 +71,18 @@ function ContactPage() {
               <p className="form-panel__intro">We’d love to hear what you’re planning.</p>
               <div className="form-field">
                 <label htmlFor="contact-name">Your name <span>*</span></label>
-                <input id="contact-name" name="name" autoComplete="name" required maxLength={80} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "contact-name-error" : undefined} placeholder="e.g. Ananya Shah" />
-                {errors.name ? <p className="field-error" id="contact-name-error">{errors.name}</p> : null}
+                <input id="contact-name" name="name" autoComplete="name" required maxLength={80} aria-invalid={Boolean(errors["name"])} aria-describedby={errors["name"] ? "contact-name-error" : undefined} placeholder="e.g. Ananya Shah" />
+                {errors["name"] ? <p className="field-error" id="contact-name-error">{errors["name"]}</p> : null}
               </div>
               <div className="form-field">
                 <label htmlFor="contact-phone">Phone number <span>*</span></label>
-                <input id="contact-phone" name="phone" type="tel" autoComplete="tel" required maxLength={20} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "contact-phone-error" : undefined} placeholder="+91 98765 43210" />
-                {errors.phone ? <p className="field-error" id="contact-phone-error">{errors.phone}</p> : null}
+                <input id="contact-phone" name="phone" type="tel" autoComplete="tel" required maxLength={20} aria-invalid={Boolean(errors["phone"])} aria-describedby={errors["phone"] ? "contact-phone-error" : undefined} placeholder="+91 98765 43210" />
+                {errors["phone"] ? <p className="field-error" id="contact-phone-error">{errors["phone"]}</p> : null}
               </div>
               <div className="form-field">
                 <label htmlFor="contact-message">What’s on your mind? <span>*</span></label>
-                <textarea id="contact-message" name="message" required minLength={12} maxLength={1000} rows={5} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "contact-message-error" : undefined} placeholder="Tell us a little about your occasion…" />
-                {errors.message ? <p className="field-error" id="contact-message-error">{errors.message}</p> : null}
+                <textarea id="contact-message" name="message" required minLength={12} maxLength={1000} rows={5} aria-invalid={Boolean(errors["message"])} aria-describedby={errors["message"] ? "contact-message-error" : undefined} placeholder="Tell us a little about your occasion…" />
+                {errors["message"] ? <p className="field-error" id="contact-message-error">{errors["message"]}</p> : null}
               </div>
               <button className="button button--primary button--wide" type="submit">Send your message <ArrowUpRight size={16} aria-hidden="true" /></button>
               <p className="form-privacy">Demo only — this form doesn’t send or store your message.</p>

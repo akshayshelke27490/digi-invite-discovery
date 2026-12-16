@@ -66,13 +66,13 @@ function FeedbackPage() {
             <form className="site-form" onSubmit={handleSubmit} noValidate>
               <div className="form-field">
                 <label htmlFor="feedback-name">Your name <span>*</span></label>
-                <input id="feedback-name" name="name" autoComplete="name" required maxLength={80} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "feedback-name-error" : undefined} placeholder="e.g. Ananya Shah" />
-                {errors.name ? <p className="field-error" id="feedback-name-error">{errors.name}</p> : null}
+                <input id="feedback-name" name="name" autoComplete="name" required maxLength={80} aria-invalid={Boolean(errors["name"])} aria-describedby={errors["name"] ? "feedback-name-error" : undefined} placeholder="e.g. Ananya Shah" />
+                {errors["name"] ? <p className="field-error" id="feedback-name-error">{errors["name"]}</p> : null}
               </div>
               <div className="form-field">
                 <label htmlFor="feedback-email">Email <span className="optional-label">Optional</span></label>
-                <input id="feedback-email" name="email" type="email" autoComplete="email" maxLength={254} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "feedback-email-error" : undefined} placeholder="you@example.com" />
-                {errors.email ? <p className="field-error" id="feedback-email-error">{errors.email}</p> : null}
+                <input id="feedback-email" name="email" type="email" autoComplete="email" maxLength={254} aria-invalid={Boolean(errors["email"])} aria-describedby={errors["email"] ? "feedback-email-error" : undefined} placeholder="you@example.com" />
+                {errors["email"] ? <p className="field-error" id="feedback-email-error">{errors["email"]}</p> : null}
               </div>
               <div className="form-field">
                 <label htmlFor="feedback-event">What are you celebrating? <span>*</span></label>
@@ -80,7 +80,7 @@ function FeedbackPage() {
                   <option value="" disabled>Choose an occasion</option>
                   {EVENT_TYPES.map((eventType) => <option key={eventType} value={eventType}>{eventType}</option>)}
                 </select>
-                {errors.eventType ? <p className="field-error">{errors.eventType}</p> : null}
+                {errors["eventType"] ? <p className="field-error">{errors["eventType"]}</p> : null}
               </div>
               <fieldset className="form-field form-rating">
                 <legend>Your experience <span>*</span></legend>
@@ -92,12 +92,12 @@ function FeedbackPage() {
                     </label>
                   ))}
                 </div>
-                {errors.rating ? <p className="field-error">{errors.rating}</p> : null}
+                {errors["rating"] ? <p className="field-error">{errors["rating"]}</p> : null}
               </fieldset>
               <div className="form-field">
                 <label htmlFor="feedback-message">Your message <span>*</span></label>
-                <textarea id="feedback-message" name="message" required minLength={12} maxLength={1000} rows={5} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "feedback-message-error" : undefined} placeholder="Tell us what made the moment special…" />
-                {errors.message ? <p className="field-error" id="feedback-message-error">{errors.message}</p> : null}
+                <textarea id="feedback-message" name="message" required minLength={12} maxLength={1000} rows={5} aria-invalid={Boolean(errors["message"])} aria-describedby={errors["message"] ? "feedback-message-error" : undefined} placeholder="Tell us what made the moment special…" />
+                {errors["message"] ? <p className="field-error" id="feedback-message-error">{errors["message"]}</p> : null}
               </div>
               <button className="button button--primary button--wide" type="submit">Send your note <Heart size={16} aria-hidden="true" /></button>
               <p className="form-privacy">Demo only — your note stays in this page and isn’t sent anywhere.</p>

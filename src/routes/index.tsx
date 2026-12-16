@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, MessageCircle, Palette, Send } from "lucide-react";
+import { ArrowRight, CheckCircle2, Heart, MessageCircle, Palette, Send } from "lucide-react";
 
 import {
   CategoryGrid,
