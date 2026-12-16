@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The root route wraps page content and the not-found screen in `SiteFrame`; the root error screen owns a frame because it can replace the layout.
