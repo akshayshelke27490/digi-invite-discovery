@@ -210,12 +210,12 @@ export const testimonials = [
 ];
 
 export const BUSINESS_DETAILS = {
-  address: "Rajarampuri, Kolhapur, Maharashtra 416008",
-  phone: "+91 90000 00000",
-  email: "hello@diginvites.in",
+  address: "Rahatani, Pune, Maharashtra 411 017",
+  phone: "+91 97664 35476",
+  email: "digitallyinvites@gmail.com",
   hours: "Monday – Saturday, 10:00 am – 7:00 pm IST",
-  mapEmbedUrl: "https://www.google.com/maps?q=Kolhapur%2C%20Maharashtra&output=embed",
-  mapDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=Kolhapur%2C%20Maharashtra",
+  mapEmbedUrl: "https://www.google.com/maps?q=Pune%2C%20Maharashtra&output=embed",
+  mapDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=Pune%2C%20Maharashtra",
   socialLinks: [
     { label: "Instagram", url: "https://www.instagram.com/" },
     { label: "Facebook", url: "https://www.facebook.com/" },
