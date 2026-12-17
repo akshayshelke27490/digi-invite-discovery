@@ -91,7 +91,7 @@ function ContactPage() {
         </section>
       </div>
       <section className="map-section">
-        <div className="map-section__heading"><div><p className="eyebrow">FIND US IN KOLHAPUR</p><h2>A little closer to home.</h2></div><a className="text-link" href={BUSINESS_DETAILS.mapDirectionsUrl} target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={15} aria-hidden="true" /></a></div>
+        <div className="map-section__heading"><div><p className="eyebrow">FIND US IN PUNE</p><h2>A little closer to home.</h2></div><a className="text-link" href={BUSINESS_DETAILS.mapDirectionsUrl} target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={15} aria-hidden="true" /></a></div>
         <iframe title="Map showing Kolhapur, Maharashtra" src={BUSINESS_DETAILS.mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
       </section>
     </div>
