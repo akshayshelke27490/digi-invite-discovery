@@ -212,7 +212,7 @@ export const testimonials = [
 export const BUSINESS_DETAILS = {
   address: "Rahatani, Pune, Maharashtra 411 017",
   phone: "+91 97664 35476",
-  email: "digitallyinvites@gmail.com",
+  email: "digitallyinvite@gmail.com",
   hours: "Monday – Saturday, 10:00 am – 7:00 pm IST",
   mapEmbedUrl: "https://www.google.com/maps?q=Pune%2C%20Maharashtra&output=embed",
   mapDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=Pune%2C%20Maharashtra",
